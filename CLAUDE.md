@@ -68,16 +68,29 @@ DeepSeek 开放平台的接口细节（base_url、模型名、流式字段、深
 
 ## 常用命令
 
-**目前不存在任何构建 / 测试 / lint 命令** —— 没有 `package.json`、没有 Python 依赖清单、没有 Dockerfile、没有 docker-compose.yml。前后端初始化后，把实际命令回填到下面这一节。
-
-占位（**尚不存在，以实际生成的 package.json / pyproject 为准**）：
+以下命令均已实测可用（2026-12-23 回填）。
 
 ```bash
-cd frontend && npm run dev        # 前端开发服务器
-cd backend  && uvicorn ... --reload
-cd backend  && pytest             # 单个测试：pytest path/to/test_x.py::test_y
-docker compose up --build         # 前端 + 后端 + MySQL 三容器
+# Docker 三容器（推荐）
+cp .env.example .env          # 填入 DEEPSEEK_API_KEY
+docker compose up --build     # 前端 8080 / 后端 8000 / MySQL 3307
+docker compose ps             # 查看三容器状态
+docker compose logs -f backend
+
+# 后端本地开发
+cd backend && pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+
+# 前端本地开发
+cd frontend && npm install && npm run dev      # http://localhost:5173
+cd frontend && npm run build                   # 生产构建（含 tsc 类型检查）
+
+# 验证
+curl http://localhost:8080/api/health
+cd backend && pytest -v
 ```
+
+compose 的项目名已固定为 `deepseek-chat`（工作目录名为中文，否则 docker compose 无法启动）。
 
 ## 本机环境（2026-12-23 实测）
 
