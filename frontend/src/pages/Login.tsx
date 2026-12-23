@@ -30,8 +30,13 @@ export default function Login() {
         <h1>登录</h1>
         <p className="auth-sub">DeepSeek 聊天</p>
         <label>
-          用户名
-          <input value={username} onChange={(e) => setUsername(e.target.value)} required />
+          用户名 / 邮箱
+          <input
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            autoComplete="username"
+            required
+          />
         </label>
         <label>
           密码
@@ -39,6 +44,7 @@ export default function Login() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
             required
           />
         </label>

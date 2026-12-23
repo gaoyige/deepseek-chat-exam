@@ -34,7 +34,11 @@ async def register(body: RegisterRequest, session: AsyncSession = Depends(get_se
 
 @router.post("/login", response_model=TokenResponse)
 async def login(body: LoginRequest, session: AsyncSession = Depends(get_session)):
-    user = await user_repo.get_by_username(session, body.username)
+    # Accept either the username or the email address - people reach for both.
+    identifier = body.username.strip()
+    user = await user_repo.get_by_username(session, identifier)
+    if user is None:
+        user = await user_repo.get_by_email(session, identifier)
     if user is None or not verify_password(body.password, user.password_hash):
         # Same message either way: never reveal which half was wrong.
         raise HTTPException(status_code=401, detail="用户名或密码错误")
